@@ -38,9 +38,12 @@ let cartSlice = createSlice({
                     if(index !== -1) state.splice(index, 1);
                 }
             }
+        },
+        clearCart: (state) => {
+            return [];
         }
     }
 });
 
-export const {addToCart, removeCart, increment, decrement} = cartSlice.actions;
+export const {addToCart, removeCart, increment, decrement, clearCart} = cartSlice.actions;
 export default cartSlice.reducer;

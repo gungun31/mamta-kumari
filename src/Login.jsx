@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useForm } from "react-hook-form";
 import { useDispatch } from 'react-redux';
 import { login } from './redux/authSlice';
@@ -12,6 +12,7 @@ function Login() {
   const dispatch = useDispatch();
   const [showPopup, setShowPopup] = useState(false);
   const [popupMessage, setPopupMessage] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const LoginLogics = (data) => {
 
@@ -41,23 +42,40 @@ function Login() {
   return (
     <>
       <Popup show={showPopup} message={popupMessage} />
-      <form className="auth-form" onSubmit={handleSubmit(LoginLogics)}>
-        <h2>Login</h2>
-        <input
-          type="email"
-          placeholder='Enter your email'
-          {...register("email", { required: true })}
-        />
+      <div className="auth-container">
+        <div className="auth-card">
+          <h2>Welcome Back!</h2>
+          <form onSubmit={handleSubmit(LoginLogics)}>
+            <input
+              type="email"
+              placeholder='Enter your email'
+              {...register("email", { required: true })}
+            />
 
-        <input
-          type="password"
-          placeholder='Enter your password'
-          {...register("password", { required: true })}
-        />
+            <div style={{ position: 'relative' }}>
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder='Enter your password'
+                {...register("password", { required: true })}
+              />
+              <span
+                onClick={() => setShowPassword(!showPassword)}
+                style={{
+                  position: 'absolute', right: '15px', top: '50%', transform: 'translateY(-50%)',
+                  cursor: 'pointer', fontSize: '1.2rem', userSelect: 'none'
+                }}
+              >
+                {showPassword ? "🙈" : "👁️"}
+              </span>
+            </div>
 
-        <button type="submit">Login</button>
-
-      </form>
+            <button type="submit">Login</button>
+          </form>
+          <p className="toggle-form">
+            Don't have an account? <Link to="/Register">Register</Link>
+          </p>
+        </div>
+      </div>
     </>
   )
 }

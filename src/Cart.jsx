@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from "react-redux";
-import { removeCart, increment, decrement } from './redux/cartSlice';
+import { removeCart, increment, decrement, clearCart } from './redux/cartSlice';
 import { applyCoupon } from './redux/couponSlice';
 import Popup from './Popup';
 import './Cart.css';
-import { QRCode } from 'react-qr-code';
+import QRCodeLib from 'react-qr-code';
 import emailjs from '@emailjs/browser';   // ✅ correct package
 import { addOrder } from './redux/OrderSlice';
+
+const QRCode = QRCodeLib.default || QRCodeLib;
 
 function Cart() {
 
@@ -22,8 +24,7 @@ function Cart() {
     const [input, setInput] = useState("");
     const { code, discount } = useSelector(state => state.coupon);
 
-    const [discountPer, setDiscountPer] = useState(0);
-    const discountPercentage = discountPer + (discount || 0);
+    const discountPercentage = (discount || 0);
     const discountAmt = (totalAmt * discountPercentage) / 100;
 
     const amtAfterDiscount = totalAmt - discountAmt;
@@ -99,8 +100,12 @@ function Cart() {
             total: finalAmt,
         };
 
+        // Dispatch order immediately so it gets stored regardless of email success
+        dispatch(addOrder(purchaseDetails));
+        dispatch(clearCart());
+
         const emailParams = {
-            order_id: "ORDER12345",
+            order_id: purchaseDetails.id,
             orders: cartItems.map(item => ({
                 name: item.name,
                 quantity: item.quantity,
@@ -121,12 +126,11 @@ function Cart() {
             "v3tSuuTzilJZAdU8k"      // 🔁 your public key
         )
         .then(() => {
-            alert("Email sent successfully!");
-            dispatch(addOrder(purchaseDetails));
+            alert("Order placed and email sent successfully!");
         })
         .catch((error) => {
             console.log("Email Error:", error);
-            alert("Email sending failed");
+            alert("Order placed successfully (Email sending failed)");
         });
     };
 
@@ -171,14 +175,30 @@ function Cart() {
                     <button onClick={() => setCheckOut(true)}>checkOut </button>
                     <br /><br />
 
-                    {checkOut && 
-                    <div>
-                    <h3> Select Payment Method: </h3>
-                    <button onClick={() => setPayment('qr')}> Qr Code </button>
-                    <button onClick={() => setPayment('card')}> Card </button>
-                    </div>
-                    } 
-                      <br /><br />
+                    {checkOut && (
+                        <div>
+                            <h3> Select Payment Method: </h3>
+                            <button onClick={() => setPayment('qr')}> Qr Code </button>
+                            <button onClick={() => setPayment('card')}> Card </button>
+                            {payment === 'qr' && (
+                                <div style={{ margin: '20px auto' }}>
+                                    <h2> Scan UPI to pay ₹{finalAmt.toFixed(2)}</h2>
+                                    <div style={{ background: 'white', padding: '16px', display: 'inline-block', borderRadius: '10px' }}>
+                                        <QRCode
+                                            size={200}
+                                            style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+                                            value={`upi://pay?pa=kumarigungunbasia@oksbi&pn=GungunRsoiGhar&am=${finalAmt}&cu=INR`}
+                                            viewBox={`0 0 256 256`}
+                                        />
+                                    </div>
+                                </div>
+                            )}
+                            {payment === 'card' && (
+                                <h3 style={{ color: 'red' }}> "This card service is not Available" </h3>
+                            )}
+                        </div>
+                    )}
+                    <br /><br />
 
                     {/*  for emails */}
                     <input
@@ -193,18 +213,6 @@ function Cart() {
                     <button onClick={handleCheckout}>
                         Checkout & Send Email
                     </button>
-
-                    {payment === 'qr' && (
-                        <div>
-                        <h2> Scan UPI to pay ₹{finalAmt.toFixed(2)}</h2>    
-                        <QRCode value={`upi://pay?pa=kumarigungunbasia@oksbi&pn=GungunRsoiGhar&am=${finalAmt}&cu=INR`} />
-                        </div>
-                    )}
-                    {
-                        payment === 'card' && 
-                        <h1> "This card service are not Availlable" </h1>
-                    }
-
                 </>
             )}
 

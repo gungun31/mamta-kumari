@@ -79,6 +79,60 @@ function NonVeg() {
     name: "Fish Fillet",
     price: 320, // per kg
     image: "FishFillet.jpg"
+  },
+  {
+    id: 13,
+    name: "Chicken Tikka",
+    price: 280,
+    image: "chickenTikka.jpg"
+  },
+  {
+    id: 14,
+    name: "Chicken 65",
+    price: 240,
+    image: "chicken65.jpg"
+  },
+  {
+    id: 15,
+    name: "Egg Curry",
+    price: 130,
+    image: "eggCurry.jpg"
+  },
+  {
+    id: 16,
+    name: "Mutton Biryani",
+    price: 350,
+    image: "muttonBiryani.jpg"
+  },
+  {
+    id: 17,
+    name: "Fish Curry",
+    price: 300,
+    image: "fishCurry.jpg"
+  },
+  {
+    id: 18,
+    name: "Prawns Fry",
+    price: 320,
+    image: "prawnsFry.jpg"
+  },
+  {
+    id: 19,
+    name: "Chilli Chicken",
+    price: 260,
+    image: "chilliChicken.jpg"
+  },
+  {
+    id: 20,
+    name: "Keema Pav",
+    price: 220,
+    image: "keemaPav.jpg"
+  },
+  {
+    id: 21,
+    name: "Mutton Rogan Josh",
+    price: 380,
+    image: "roganJosh.jpg"
   }
   ];
 

@@ -1,48 +1,44 @@
-import React from 'react';
-import { useSelector } from "react-redux";
-import './Orders.css'; // Import the new CSS file
+import React from 'react'
+import { useSelector } from 'react-redux';
+import './Orders.css';
 
-function Orders() {
-
-    const orderDetails = useSelector((state) => state.orders);
+export default function Orders() {
+    const orders = useSelector(state => state.order) || [];
 
     return (
         <div className="orders-container">
-            <h2 className="orders-title">Your Orders 📦</h2>
-
-            {orderDetails.length === 0 ? (
+            <h2 className="orders-title">Your Orders</h2>
+            {orders.length === 0 ? (
                 <div className="no-orders-message">
-                    <p>You haven't placed any orders yet.</p>
-                    <p>Your order history will appear here once you make a purchase.</p>
+                    <p>No orders found.</p>
+                    <p>Order some delicious food to see it here!</p>
                 </div>
             ) : (
                 <div className="orders-list">
-                    {orderDetails.map((order) => (
-                        <div key={order.id} className="order-card">
+                    {orders.map((order, index) => (
+                        <div key={index} className="order-card">
                             <div className="order-header">
-                                <h3>Order #{order.id}</h3>
-                                <span className="order-date">{order.date} {new Date(order.id).toLocaleTimeString()}</span>
+                                <h3>Order ID: {order.id}</h3>
+                                <span className="order-date">{order.date}</span>
                             </div>
                             <div className="order-body">
-                                <h4>Items Purchased:</h4>
+                                <h4>Items:</h4>
                                 <ul className="order-items-list">
-                                    {order.items.map((item) => (
-                                        <li key={item.id} className="order-item">
+                                    {order.items.map((item, i) => (
+                                        <li key={i} className="order-item">
                                             <span className="item-name">{item.name} (x{item.quantity})</span>
-                                            <span className="item-price">₹{(item.price * item.quantity).toFixed(2)}</span>
+                                            <span className="item-price">₹{item.price}</span>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
                             <div className="order-footer">
-                                <span className="order-total">Total Paid: ₹{order.total.toFixed(2)}</span>
+                                <p className="order-total">Total Amount: ₹{order.total}</p>
                             </div>
                         </div>
                     ))}
                 </div>
             )}
         </div>
-    );
+    )
 }
-
-export default Orders;

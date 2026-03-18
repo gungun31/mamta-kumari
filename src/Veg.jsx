@@ -8,7 +8,7 @@ import Popup from './Popup';
 function Veg() {
   const vegItems = [
     {
-      id: 1, name: "Paneer Butter Masala", price: 1,
+      id: 1, name: "Paneer Butter Masala", price: 180,
       image: "PannerButtor.jpg"
     },
     {
@@ -52,6 +52,37 @@ function Veg() {
     },
     { id: 12, name: "Idli Sambar", price: 80, 
       image: "idliSambhr.jpg" 
+    }
+    ,
+    { id: 13, name: "Veg Momos", price: 90, 
+      image: "momos.jpg" 
+    },
+    { id: 14, name: "Gobi Manchurian", price: 110, 
+      image: "manchurian.jpg" 
+    },
+    { id: 15, name: "Dal Makhani", price: 160, 
+      image: "dalMakhani.jpg" 
+    },
+    { id: 16, name: "Jeera Rice", price: 100, 
+      image: "jeeraRice.jpg" 
+    },
+    { id: 17, name: "Mushroom Masala", price: 190, 
+      image: "mushroom.jpg" 
+    },
+    { id: 18, name: "Kadhai Paneer", price: 200, 
+      image: "kadhaiPaneer.jpg" 
+    },
+    { 
+      id: 19, name: "Veg Pulao", price: 140, 
+      image: "vegPulao.jpg" 
+    },
+    { 
+      id: 20, name: "Shahi Paneer", price: 210, 
+      image: "shahiPaneer.jpg" 
+    },
+    { 
+      id: 21, name: "Malai Kofta", price: 180, 
+      image: "malaiKofta.jpg" 
     }
   ];
 
