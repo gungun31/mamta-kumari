@@ -10,10 +10,10 @@ import Drinks from './Drinks';
 import Cart from './Cart';
 import Offers from './Offers';
 import Footer from './Footer';
-import Orders from './Orders';
 import Register from './Register';
 import Login from './Login';
 
+import Orders from './Orders';
 import './App.css';
 
 function App() {

@@ -2,7 +2,7 @@ import React from 'react'
 import { useSelector } from 'react-redux';
 import './Orders.css';
 
-export default function Orders() {
+function Orders() {
     const orders = useSelector(state => state.order) || [];
 
     return (
@@ -42,3 +42,5 @@ export default function Orders() {
         </div>
     )
 }
+
+export default Orders;
