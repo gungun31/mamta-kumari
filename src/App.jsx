@@ -93,7 +93,7 @@ function App() {
           <Route path="/drinks" element={<Drinks />}/>
           <Route path="/cart" element={<Cart />}/>
           <Route path="/offers" element={<Offers />}/>
-          <Route path="/orders" element={<Orders />}/>
+          <Route path="/offers" element={<Orders />}/>
           <Route path="/Register" element={<Register />}/>
           <Route path="/Login" element={<Login />}/>
         </Routes>
